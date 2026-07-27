@@ -1,0 +1,12 @@
+App(
+    appid="lego_pf",
+    name="LEGO PF Remote",
+    apptype=FlipperAppType.MENUEXTERNAL,
+    entry_point="lego_pf_app",
+    targets=["f7"],
+    icon="A_Infrared_14",
+    stack_size=3 * 1024,
+    order=62,
+    sources=["*.c"],
+    fap_category="Infrared",
+)
