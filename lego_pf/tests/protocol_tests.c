@@ -1,3 +1,11 @@
+#ifndef PF_PROTOCOL_TEST
+typedef char PfProtocolTestsAreHostOnly;
+#else
+
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+
 #include "../lego_pf_controller.h"
 #include "../lego_pf_packet.h"
 
@@ -129,3 +137,5 @@ int main(void) {
     puts("LEGO PF protocol tests passed");
     return 0;
 }
+
+#endif

@@ -26,7 +26,7 @@ The v1.20 spec defines the relative increment/decrement commands but does not sp
 
 ## Build and install
 
-1. Import the `applications/main/lego_pf` folder into FLIDE as a Flipper application, keeping `application.fam` and the C sources together.
+1. Import this `lego_pf` folder into FLIDE as a Flipper application, keeping `application.fam` and the C sources together.
 2. Select the Flipper Zero/F7 target and build the FAP.
 3. Use FLIDE's device install/upload action to install and launch the resulting `lego_pf.fap`.
 
@@ -34,13 +34,13 @@ In a full standard Flipper firmware checkout, the corresponding FBT target is `.
 
 ## Host protocol tests
 
-From the firmware repository root, compile and run the protocol tests without Flipper headers:
+From this project folder, compile and run the protocol tests without Flipper headers:
 
 ```sh
-cc -std=c11 -Wall -Wextra -Werror \
-  applications/main/lego_pf/lego_pf_packet.c \
-  applications/main/lego_pf/lego_pf_controller.c \
-  applications/main/lego_pf/tests/protocol_tests.c \
+cc -std=c11 -Wall -Wextra -Werror -DPF_PROTOCOL_TEST \
+  lego_pf_packet.c \
+  lego_pf_controller.c \
+  tests/protocol_tests.c \
   -o /tmp/lego_pf_protocol_tests
 /tmp/lego_pf_protocol_tests
 ```
